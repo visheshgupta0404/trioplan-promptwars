@@ -15,7 +15,7 @@ export function makeProvider(env:Env,signal?:AbortSignal){
       const timeout=AbortSignal.timeout(55000);const requestSignal=signal?AbortSignal.any([signal,timeout]):timeout;
       try{
         if(env.GEMINI_API_KEY){
-          const model=env.GEMINI_MODEL||'gemini-2.5-flash';
+          const model=env.GEMINI_MODEL||'gemini-3.5-flash-lite';
           if(!/^[\w.-]+$/.test(model))throw new AppError('Invalid server model configuration.',503);
           response=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',signal:requestSignal,headers:{'content-type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:prompt}]},contents:[{role:'user',parts:[{text:content}]}],generationConfig:{temperature:.25,maxOutputTokens:10000,responseMimeType:'application/json',responseJsonSchema:jsonSchema}})});
         }else{

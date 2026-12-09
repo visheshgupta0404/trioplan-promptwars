@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { Script } from "node:vm";
 
 const projectRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const workerPath = resolve(projectRoot, "dist/server/index.js");
@@ -23,3 +24,14 @@ assert.equal(
 );
 
 console.log("Artifact is valid ESM and exports default.fetch");
+const page = await workerModule.default.fetch(new Request('https://trioplan.test/'), {});
+assert.equal(page.status, 200);
+const html = await page.text();
+assert.ok(html.includes('TrioPlan'));
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert.equal(scripts.length, 1, 'One embedded application script');
+new Script(scripts[0][1]);
+assert.ok(!html.includes('/* APP_SCRIPT */'), 'Client placeholder was replaced');
+const health = await workerModule.default.fetch(new Request('https://trioplan.test/api/health'), {});
+assert.equal((await health.json()).configured, false);
+console.log('Embedded client parses; homepage and unconfigured health respond correctly.');

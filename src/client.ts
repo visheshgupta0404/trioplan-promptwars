@@ -56,7 +56,7 @@ async function generate(b:Brief,isScenario=false){if(busy)return;notice('');setB
     function process(line:string){if(!line.trim())return;const event=JSON.parse(line);if(event.type==='progress'){stageState.set(event.stage,event);renderStages();$('#progress-message').textContent=event.message;}else if(event.type==='error')throw new Error(event.error);else if(event.type==='result')result=event.result;}
     while(true){const {done,value}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});let index;while((index=buffer.indexOf('\n'))>=0){process(buffer.slice(0,index));buffer=buffer.slice(index+1);}}buffer+=decoder.decode();if(buffer.trim())process(buffer);
     if(!result)throw new Error('The connection ended before a complete plan arrived. Please retry.');
-    if(isScenario&&current){if(!original)original=current;}else{original=undefined;completed.clear();}current=result;save();render();$('#progress-message').textContent='Plan ready. Inspect the checks and confirm assumptions before committing.';
+    if(isScenario&&current){if(!original)original=current;const previousTasks=new Map(current.plan.checklist.map(x=>[x.id,JSON.stringify(x)]));const nextTasks=new Map(result.plan.checklist.map(x=>[x.id,JSON.stringify(x)]));for(const id of completed)if(previousTasks.get(id)!==nextTasks.get(id))completed.delete(id);}else{original=undefined;completed.clear();}current=result;save();render();$('#progress-message').textContent='Plan ready. Inspect the checks and confirm assumptions before committing.';
   }catch(e){notice(e instanceof Error?e.message:'Planning failed. Your previous plan is preserved.');$('#progress-message').textContent='Planning stopped. Inputs and any previous plan are preserved.';}
   finally{setBusy(false);}
 }
