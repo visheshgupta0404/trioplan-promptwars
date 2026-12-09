@@ -53,7 +53,16 @@ Covered: invalid input, arithmetic, quantities, reserve duplication, total and b
 - Mobile cost-tracking section: viewport and document width both 375 CSS pixels; no horizontal page overflow.
 - Organiser edits remain separate from model review evidence and are stored locally. Stale costs/owners are retained only for unchanged items after a scenario; restoring the original restores its saved tracking snapshot.
 
-## Submission status
+## Event form and layout revision
+
+- Added 53 event choices grouped by education/campus, business, celebrations, culture, community, sports/wellness and online/hybrid, plus Other / custom event. Existing custom event names remain supported.
+- Total-budget plus/minus controls and ArrowUp/ArrowDown change the value by ₹500 without restricting manually entered exact amounts. Native budget spinners are hidden and accidental mouse-wheel changes prevented.
+- Replaced the long results page with five tabs and grouped the brief into Event essentials and Budget & timing. Updated the light theme, typography, spacing, controls and card hierarchy.
+- Local Chrome observed ₹20,000 → ₹20,500 with the increase button; decrease then ArrowUp returned to ₹20,500. Custom event input became required and valid after entering Community makers showcase; choosing Birthday party disabled and hid that custom field.
+- Local Chrome confirmed Birthday party selected, Budget & costs active, and budget/tracking panels visible while Schedule was hidden.
+- A later combined keyboard-tab/link test was interrupted by the browser automation connection. Complete keyboard and cross-tab link behaviour was not reverified through browser automation; handlers are implemented and typechecked.
+
+## Submission checklist status
 
 - GitHub repository created at 11:07:01 IST on event day.
 - Public repository content and latest deployment: check after final publication.

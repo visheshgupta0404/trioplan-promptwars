@@ -13,6 +13,8 @@ A student organiser needs a schedule, a budget and a checklist. A single convinc
 ## What it does
 
 - Takes event type, date, INR budget and guest count, with visible time, duration, reserve and optional context.
+- Offers 53 common event types in seven categories, plus a custom event field. Budget buttons and keyboard arrows adjust by ₹500; an exact amount can still be typed.
+- Organises results into Schedule, Budget & costs, Tasks, Review, and Scenarios & export tabs with keyboard navigation and linked findings.
 - Runs three distinct AI roles with schema-validated JSON handoffs.
 - Makes one bounded repair attempt when actionable findings or code failures exist.
 - Independently checks budget arithmetic, guest quantities, reserve accounting, declared totals, budget limits, schedule windows, exclusive resources, dependencies and unique IDs.
