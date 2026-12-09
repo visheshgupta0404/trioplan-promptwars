@@ -6,7 +6,7 @@ export function configured(env:Env){return !!env.GEMINI_API_KEY||!!(env.AI_API_K
 export function generationSchema(schema:z.ZodType):Record<string,unknown>{
   // Keep the model grammar compact; enforce all detailed constraints with Zod after generation.
   const omit=new Set(['$schema','minimum','maximum','exclusiveMinimum','exclusiveMaximum','minLength','maxLength','minItems','maxItems','pattern','format','multipleOf']);
-  const visit=(value:unknown):unknown=>Array.isArray(value)?value.map(visit):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).filter(([key])=>!omit.has(key)).map(([key,v])=>[key,visit(v)])):value;
+  const visit=(value:unknown):unknown=>Array.isArray(value)?value.map(visit):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).filter(([key])=>!omit.has(key)).map(([key,v])=>key==='const'?['enum',[v]]:[key,visit(v)])):value;
   return visit(z.toJSONSchema(schema,{target:'draft-7'})) as Record<string,unknown>;
 }
 export function makeProvider(env:Env,signal?:AbortSignal){
@@ -37,7 +37,7 @@ export function makeProvider(env:Env,signal?:AbortSignal){
     const tokens=data.usageMetadata?.totalTokenCount??data.usage?.total_tokens;if(typeof tokens==='number')metrics.tokens=(metrics.tokens??0)+tokens;
     const raw=env.GEMINI_API_KEY?data.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text??'').join(''):data.choices?.[0]?.message?.content;
     if(!raw)throw new AppError('The AI returned no usable plan. Retry or check model output limits.',502);
-    try{return schema.parse(JSON.parse(raw.replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,'')));}catch{throw new AppError('The AI response did not match the required structure. No invalid result was accepted. Please retry.',502);}
+    try{return schema.parse(JSON.parse(raw.trim().replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,'')));}catch{throw new AppError('The AI response did not match the required structure. No invalid result was accepted. Please retry.',502);}
   };
   return {generate,metrics};
 }
