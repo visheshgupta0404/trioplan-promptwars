@@ -1,6 +1,10 @@
 # LinkedIn draft — review and publish manually
 
-Replace organisation placeholders using LinkedIn’s actual mention picker. Review the official social template before publishing; it was not accessible through the research tool. Update testing claims if live verification becomes available.
+Replace organisation placeholders using LinkedIn’s actual mention picker. The official LinkedIn artwork was inspected in Drive: it is a wide event banner with Google for Developers/Hack2skill branding and a profile-picture area. Use the organiser-provided artwork as appropriate; do not represent it as an application screenshot. Update testing claims if live verification becomes available.
+
+Official artwork: https://drive.google.com/file/d/1VOdHQUGdGhMynoyxUxkcqwPOvMUZdBA-/view
+
+The organiser’s `bio and hashtags.docx` was read through the Drive connector. Its LinkedIn copy describes the online solo vibe-coding event; the draft below adapts the event framing to the actual project rather than copying promotional promises. Use the kickoff message’s required five hashtags, with extra organiser hashtags optional.
 
 ---
 

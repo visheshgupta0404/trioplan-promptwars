@@ -37,7 +37,8 @@ See docs/verification.md for the exact completed checks. Do not claim real-model
 - [ ] Configure a free-quota model key securely and verify live generation locally and publicly.
 - [ ] Confirm a normal event, tight-budget event and at least one scenario with the real model.
 - [ ] Verify repo, deployment and LinkedIn post are publicly accessible.
-- [ ] Review official social template and tutorial.
+- [x] Inspect official social-copy document and LinkedIn banner.
+- [ ] Review any remaining tutorial instructions relevant to submission; only selected setup segments have been inspected.
 - [ ] Publish LinkedIn post with correct mentions and required hashtags.
 - [ ] Obtain and complete the official form before the deadline.
 - [ ] Save the submission confirmation.

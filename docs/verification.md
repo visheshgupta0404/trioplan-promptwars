@@ -41,6 +41,7 @@ Covered: invalid input, arithmetic, quantities, reserve duplication, total and b
 - Public repository content and latest deployment: check after final publication.
 - LinkedIn draft prepared, not published.
 - Official submission form not obtained or submitted.
-- Social template and tutorial contents not inspected; linked resources were inaccessible to the research tool.
+- Organiser social-copy document read through Drive. LinkedIn image template visually inspected in Chrome; it is a wide event/profile banner.
+- Tutorial opened and partially inspected in Chrome (opening and approximately 2:25–2:31 of 2:47). The inspected segments show folder/Antigravity setup. No submission form was recovered. This was not a complete video review.
 
 Do not describe this as a completed hackathon submission until the live model and remaining submission steps are verified.
