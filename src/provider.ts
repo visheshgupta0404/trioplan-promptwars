@@ -3,11 +3,17 @@ export interface Env {GEMINI_API_KEY?:string;GEMINI_MODEL?:string;AI_API_KEY?:st
 export type Generate=<T>(prompt:string,context:unknown,schema:z.ZodType<T>)=>Promise<T>;
 export class AppError extends Error {constructor(message:string,public status=500){super(message);}}
 export function configured(env:Env){return !!env.GEMINI_API_KEY||!!(env.AI_API_KEY&&env.AI_BASE_URL&&env.AI_MODEL);}
+export function generationSchema(schema:z.ZodType):Record<string,unknown>{
+  // Keep the model grammar compact; enforce all detailed constraints with Zod after generation.
+  const omit=new Set(['$schema','minimum','maximum','exclusiveMinimum','exclusiveMaximum','minLength','maxLength','minItems','maxItems','pattern','format','multipleOf']);
+  const visit=(value:unknown):unknown=>Array.isArray(value)?value.map(visit):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).filter(([key])=>!omit.has(key)).map(([key,v])=>[key,visit(v)])):value;
+  return visit(z.toJSONSchema(schema,{target:'draft-7'})) as Record<string,unknown>;
+}
 export function makeProvider(env:Env,signal?:AbortSignal){
   const metrics:{calls:number;tokens?:number}={calls:0};
   const generate:Generate=async(prompt,context,schema)=>{
     if(!configured(env))throw new AppError('Live AI is not configured. The host needs GEMINI_API_KEY or an explicitly configured compatible provider. Sample mode remains available.',503);
-    const jsonSchema=z.toJSONSchema(schema,{target:'draft-7'});delete jsonSchema.$schema;
+    const jsonSchema=generationSchema(schema);
     const content=JSON.stringify(context);
     let response:Response|undefined;
     for(let attempt=0;attempt<2;attempt++){
