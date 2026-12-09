@@ -20,7 +20,9 @@ TrioPlan also uses deterministic code to check budget arithmetic, contingency al
 
 Built with TypeScript, Zod and a lightweight Worker application, using Codex for development. The model integration supports server-side Gemini or an explicitly configured compatible provider.
 
-Verified: 23 automated tests, production build, browser sample flow and mobile layout, plus real local and deployed AI requests. A deployed workshop plan completed with 9/9 code checks; a local run caught and repaired an event-window violation. The hand-authored preview is separately labelled. Some difficult plans retain explicit warnings after the bounded repair attempt.
+To make the plan useful beyond generation, I added editable supplier quotes, final-spend tracking, task owners and deadline filters, organiser assumption confirmations and calendar export. Local tracking stays distinct from the AI review evidence.
+
+Verified: 33 automated tests, production build, browser tracking flow and mobile layout, plus real local and deployed AI requests. A deployed workshop plan completed with 9/9 code checks; a local run caught and repaired an event-window violation. The hand-authored preview is separately labelled. Some difficult plans retain explicit warnings after the bounded repair attempt.
 
 Try it: https://trioplan-promptwars-vishesh.curlychant8.chatgpt.site
 Source and prompts: https://github.com/visheshgupta0404/trioplan-promptwars

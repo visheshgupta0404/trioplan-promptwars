@@ -4,7 +4,7 @@ const text=z.string().trim().min(1).max(1200);
 const id=z.string().regex(/^[a-zA-Z0-9_-]{1,50}$/);
 const money=z.number().int().min(0).max(100_000_000_000);
 const date=z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(v=>!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v,'Use a real calendar date');
-export const BriefSchema=z.object({
+export const StoredBriefSchema=z.object({
   eventType:z.string().trim().min(2).max(100),date,
   budgetPaise:money.min(100),guests:z.number().int().min(1).max(10000),
   startTime:z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/),
@@ -12,6 +12,7 @@ export const BriefSchema=z.object({
   reservePercent:z.number().int().min(0).max(30),
   venue:z.string().trim().max(300),constraints:z.string().trim().max(2000)
 }).refine(v=>minutes(v.startTime)+v.durationMinutes<=1440,'Event must end on the same day; shorten the duration or start earlier');
+export const BriefSchema=StoredBriefSchema.refine(v=>v.date>=todayIST(),{path:['date'],message:'Choose today or a future event date (India Standard Time).'});
 export type Brief=z.infer<typeof BriefSchema>;
 export const MasterSchema=z.object({summary:text,constraints:z.array(text).min(1).max(12),assumptions:z.array(text).max(12),tasks:z.array(z.object({id,title:text,assignedTo:z.literal('Workhorse'),acceptanceCheck:text})).min(3).max(8)});
 export const PlanSchema=z.object({
@@ -67,4 +68,4 @@ export function validatePlan(plan:Plan,b:Brief):Validation {
   return {checks,findings,spendPaise:spend,reservePaise:reserve,totalPaise:total,remainingPaise:b.budgetPaise-total};
 }
 export function reviewReferences(review:Review,plan:Plan){const ids=new Set([...plan.schedule,...plan.budget,...plan.checklist].map(x=>x.id));return review.findings.every(f=>f.itemIds.every(i=>ids.has(i)));}
-export function todayIST(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+export function todayIST(now:Date=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}

@@ -3,7 +3,7 @@
 ## Automated checks
 
 - TypeScript strict typecheck: passed.
-- 23 tests in `tests/core.test.ts` and `tests/stream.test.ts`: passed.
+- 33 tests in `tests/core.test.ts`, `tests/practical.test.ts` and `tests/stream.test.ts`: passed.
 - Production build: passed.
 - Built Worker ESM export validation: passed.
 - Full dependency audit after the esbuild update: zero reported vulnerabilities.
@@ -42,7 +42,18 @@ Covered: invalid input, arithmetic, quantities, reserve duplication, total and b
 - Provider errors remain possible. The system rejects invalid results, preserves previous plans and never silently substitutes a sample.
 - Public browser showed Live AI connected. A subsequent live-form automation attempt timed out and the browser debugger detached; final live result rendering was not fully reverified through browser automation. Real deployed API streaming was verified independently. Earlier sample rendering, persistence and mobile checks passed.
 
-## Submission
+## Practical-feature revision
+
+- Past dates rejected by the runtime brief schema and direct API before model calls; today is allowed using Asia/Kolkata. The server renders the picker minimum, and the browser refreshes it on focus.
+- Structural validation is separate for saved briefs so historical plans can still be opened.
+- Tests cover budget overrides, known zero costs, partial coverage of expense lines, forecast shortfalls, stale quote/owner invalidation, task-date status, calendar UTC conversion, completed/overdue exclusion, ICS text escaping and UTF-8 line folding.
+- Local Chrome: observed minimum 2026-12-09 and rangeUnderflow=true for 2026-12-08.
+- Local Chrome: changed refreshment quote to ₹120, entered ₹7,000 as the final actual total, confirmed the quote and assigned Event coordinator to a task. Forecast including reserve became ₹17,500 with ₹2,500 balance. Values and confirmations survived reload.
+- Done filter displayed only the completed task. Calendar action showed 14 entries exported and one completed deadline excluded. Calendar import into a third-party account was not performed.
+- Mobile cost-tracking section: viewport and document width both 375 CSS pixels; no horizontal page overflow.
+- Organiser edits remain separate from model review evidence and are stored locally. Stale costs/owners are retained only for unchanged items after a scenario; restoring the original restores its saved tracking snapshot.
+
+## Submission status
 
 - GitHub repository created at 11:07:01 IST on event day.
 - Public repository content and latest deployment: check after final publication.

@@ -14,6 +14,8 @@ Use a live result only after configuring and verifying the model. The preview sa
 
 **75–90 seconds:** Show checklist owners and due dates, assumptions and JSON export. “The result is actionable, but estimates are not quotes. AI reviews the context, code checks represented rules, and the organiser confirms real-world assumptions.”
 
+Optional replacement for the scenario segment: enter an actual supplier unit quote in Plan to reality, record a settled final expense, show the forecast change, then download the calendar. Explain that this is organiser tracking, not a new AI review. This demonstrates practical use without waiting for another model call.
+
 ## Failure-safe demonstration
 
 If the key or quota is unavailable, show the labelled sample and clearly state that live AI is unavailable. Do not submit the sample as proof of working agents. Automated tests contain synthetic defective plans to demonstrate detection; those are tests, not live generation evidence.

@@ -1,4 +1,4 @@
-import {BriefSchema} from './domain';
+import {BriefSchema,todayIST} from './domain';
 import {sampleResult} from './sample';
 import {configured,makeProvider,AppError,type Env} from './provider';
 import {runPlanning} from './orchestrator';
@@ -30,6 +30,6 @@ export default {async fetch(request:Request,env:Env):Promise<Response>{
     }});
     return new Response(stream,{headers:{...headers,'content-type':'application/x-ndjson; charset=utf-8','x-accel-buffering':'no'}});
   }
-  if(request.method==='GET'&&(url.pathname==='/'||url.pathname==='/index.html'))return new Response(__HTML__,{headers:{...headers,'content-type':'text/html; charset=utf-8','content-security-policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self' https://chatgpt.com https://chat.openai.com"}});
+  if(request.method==='GET'&&(url.pathname==='/'||url.pathname==='/index.html'))return new Response(__HTML__.replace('name="date" type="date"',`name="date" type="date" min="${todayIST()}"`),{headers:{...headers,'content-type':'text/html; charset=utf-8','content-security-policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self' https://chatgpt.com https://chat.openai.com"}});
   return json({error:'Not found'},404);
 }};

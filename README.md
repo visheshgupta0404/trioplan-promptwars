@@ -20,6 +20,10 @@ A student organiser needs a schedule, a budget and a checklist. A single convinc
 - Supports 25% more guests and 20% less budget scenarios, preserving the original and showing section differences.
 - Provides a checklist with suggested owners and due dates, local browser persistence, JSON export and print styling.
 - Labels samples, estimates, unresolved findings and provider errors honestly.
+- Rejects past event dates in the picker and API using India Standard Time; existing past plans remain viewable as archives.
+- Adds a separate **Plan to reality** budget: editable supplier unit quotes, organiser-confirmed quote status, final paid totals and a forecast including the contingency reserve. Unpaid/part-paid lines remain estimated.
+- Lets organisers assign task owners, filter overdue/today/open/completed work and track their own assumption confirmations. Tracking stays in the current browser and JSON export.
+- Downloads an `.ics` calendar containing sessions and future unfinished task deadlines, with correct IST-to-UTC conversion. Import manually into your calendar; no invitations or accounts are connected.
 
 ## How the agents cooperate
 
@@ -53,6 +57,9 @@ src/provider.ts      server-only model requests, timeouts and bounded retries
 src/orchestrator.ts  role handoffs and repair loop
 src/worker.ts        API, streaming and request controls
 src/client.ts        form, results, persistence and scenarios
+src/execution.ts     organiser quotes, paid totals and tracking reconciliation
+src/execution-ui.ts  local execution budget view
+src/calendar.ts      standards-based calendar export
 src/sample.ts        explicitly labelled hand-authored preview
 tests/core.test.ts   repeatable synthetic tests
 prompts/             readable exported runtime prompts
@@ -109,6 +116,7 @@ The provider receives a compact schema with types, required fields and enum valu
 - Model keys stay server-side; `.env` is ignored.
 - Briefs are sent to the configured model service. Avoid personal or sensitive information. Provider terms and free-tier data-use policies apply.
 - Plan content may be saved in this browser’s local storage. Clear saved plan removes this app’s local saved result.
+- Owner names, actual spending and organiser confirmations are local tracking data. They are included in your JSON/calendar exports as applicable, but are not sent to the AI by editing these fields. Review exported files before sharing.
 - No automatic bookings, purchases, emails or external tool execution.
 - Request bodies are limited to 12 KB; same-origin browser requests are enforced.
 - In-memory per-IP concurrency and request limits are best-effort per Worker isolate, not a global quota or strong abuse boundary.
@@ -123,6 +131,8 @@ The provider receives a compact schema with types, required fields and enum valu
 - Contextual findings after repair remain unverified. Code checks do not prove real-world feasibility.
 - Completion is retained for unchanged checklist items in scenarios; changed or removed items lose their completed state.
 - No authentication, payments, booking integrations or database.
+- Execution tracking is local to one browser, not collaborative or synced. Store only settled final line totals in the actual-cost field; partial-payment/deposit accounting is not implemented.
+- Manual quote/owner/confirmation edits do not receive a new AI review. The original reviewed plan remains distinct from organiser tracking.
 
 ## Competition and attribution
 

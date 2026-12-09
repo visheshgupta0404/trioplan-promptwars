@@ -28,6 +28,7 @@ const page = await workerModule.default.fetch(new Request('https://trioplan.test
 assert.equal(page.status, 200);
 const html = await page.text();
 assert.ok(html.includes('TrioPlan'));
+assert.match(html, /name="date" type="date" min="\d{4}-\d{2}-\d{2}"/, 'Server renders a date-picker minimum');
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert.equal(scripts.length, 1, 'One embedded application script');
 new Script(scripts[0][1]);
