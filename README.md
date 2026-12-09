@@ -2,9 +2,9 @@
 
 **Three AI agents build your event plan, challenge its weaknesses and revise it when constraints change.**
 
-[Open the deployed app](https://trioplan-promptwars-vishesh.curlychant8.chatgpt.site) · [Source code](https://github.com/visheshgupta0404/trioplan-promptwars) · [Demo script](docs/demo-script.md) · [Submission checklist](docs/submission.md)
+[Open the deployed app](https://trioplan-promptwars-vishesh.curlychant8.chatgpt.site) · [Source code](https://github.com/visheshgupta0404/trioplan-promptwars) · [Demo script](docs/demo-script.md) · [Project overview](docs/project-overview.md)
 
-> Deployment is public and live Gemini inference is configured server-side. A real deployed workshop request completed with 9/9 code checks. The separate labelled sample is hand-authored and makes zero AI calls. See [verification](docs/verification.md) for measured results and remaining limits.
+> Deployment is public and live AI inference is configured server-side. A real deployed workshop request completed with 9/9 code checks. The separate labelled sample is hand-authored and makes zero AI calls. See [verification](docs/verification.md) for measured results and remaining limits.
 
 ## The problem
 
@@ -65,7 +65,7 @@ src/calendar.ts      standards-based calendar export
 src/sample.ts        explicitly labelled hand-authored preview
 tests/core.test.ts   repeatable synthetic tests
 prompts/             readable exported runtime prompts
-docs/                demo, drafts, verification and submission materials
+docs/                demo, project showcase and verification
 ```
 
 ## Run locally
@@ -136,6 +136,6 @@ The provider receives a compact schema with types, required fields and enum valu
 - Execution tracking is local to one browser, not collaborative or synced. Store only settled final line totals in the actual-cost field; partial-payment/deposit accounting is not implemented.
 - Manual quote/owner/confirmation edits do not receive a new AI review. The original reviewed plan remains distinct from organiser tracking.
 
-## Competition and attribution
+## Author
 
-Built for the supplied “The Agent Trio (AI Event Planner)” brief for PromptWars × Syntax Squad. Development used Codex, standard open-source packages and Sites hosting tools. The placeholder hosting example was removed; the event-planner source was written in this session. See [submission notes](docs/submission.md) for timing discrepancies and repository creation evidence. Eligibility and judging decisions belong to the organisers.
+Created by **Vishesh Gupta** as an independent project to make event planning more practical, transparent and adaptable.

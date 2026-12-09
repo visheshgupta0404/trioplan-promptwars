@@ -62,13 +62,3 @@ Covered: invalid input, arithmetic, quantities, reserve duplication, total and b
 - Local Chrome confirmed Birthday party selected, Budget & costs active, and budget/tracking panels visible while Schedule was hidden.
 - A later combined keyboard-tab/link test was interrupted by the browser automation connection. Complete keyboard and cross-tab link behaviour was not reverified through browser automation; handlers are implemented and typechecked.
 
-## Submission checklist status
-
-- GitHub repository created at 11:07:01 IST on event day.
-- Public repository content and latest deployment: check after final publication.
-- LinkedIn draft prepared, not published.
-- Official submission form not obtained or submitted.
-- Organiser social-copy document read through Drive. LinkedIn image template visually inspected in Chrome; it is a wide event/profile banner.
-- Tutorial opened and partially inspected in Chrome (opening and approximately 2:25–2:31 of 2:47). The inspected segments show folder/Antigravity setup. No submission form was recovered. This was not a complete video review.
-
-Do not describe this as a completed hackathon submission until the live model and remaining submission steps are verified.
