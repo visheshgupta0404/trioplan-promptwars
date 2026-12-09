@@ -4,7 +4,7 @@
 
 [Open the deployed app](https://trioplan-promptwars-vishesh.curlychant8.chatgpt.site) · [Source code](https://github.com/visheshgupta0404/trioplan-promptwars) · [Demo script](docs/demo-script.md) · [Submission checklist](docs/submission.md)
 
-> Deployment is public. Live AI requires a server-side model key; it is not configured in the initial deployment. The labelled sample is hand-authored and makes zero AI calls. See [verification](docs/verification.md) before relying on any completion claim.
+> Deployment is public and live Gemini inference is configured server-side. A real deployed workshop request completed with 9/9 code checks. The separate labelled sample is hand-authored and makes zero AI calls. See [verification](docs/verification.md) for measured results and remaining limits.
 
 ## The problem
 
@@ -101,6 +101,8 @@ For another Worker-compatible host, supply runtime environment variables and dep
 See [runtime prompts](prompts/mastermind.txt), [Workhorse](prompts/workhorse.txt), [critic](prompts/critic.txt), [repair](prompts/repair.txt) and [development prompt record](docs/development-prompts.md).
 
 Each prompt specifies role, context, constraints and output format. Code supplies the exact reserve, date/time context, prior outputs and runtime JSON schema. User free text is treated as untrusted event data. Responses are parsed and validated before use. The app requests concise decisions and findings, not hidden reasoning.
+
+The provider receives a compact schema with types, required fields and enum values. Detailed length, pattern and numeric constraints remain enforced by Zod after generation; sending every bound caused an observed provider grammar-complexity rejection. Constant values are represented as single-value enums because the provider did not consistently enforce JSON Schema `const` in live testing.
 
 ## Security and data
 

@@ -3,7 +3,7 @@
 ## Automated checks
 
 - TypeScript strict typecheck: passed.
-- 22 tests in `tests/core.test.ts` and `tests/stream.test.ts`: passed.
+- 23 tests in `tests/core.test.ts` and `tests/stream.test.ts`: passed.
 - Production build: passed.
 - Built Worker ESM export validation: passed.
 - Full dependency audit after the esbuild update: zero reported vulnerabilities.
@@ -27,13 +27,20 @@ Covered: invalid input, arithmetic, quantities, reserve duplication, total and b
 - Public URL: https://trioplan-promptwars-vishesh.curlychant8.chatgpt.site
 - Audience configured as public.
 - Public Chrome check: homepage and sample loaded successfully without a sign-in gate. Sample showed the expected totals and 9/9 checks.
-- Initial deployed environment has no model key.
+- Initial deployment had no model key. The supplied key was subsequently configured as a redacted server-side secret; health now reports configured=true. No key is committed to Git or embedded in client assets.
 
 ## Live AI
 
-- Local real-model flow: NOT VERIFIED — missing model credential.
-- Deployed real-model flow: NOT VERIFIED — missing model credential.
-- Normal-event, tight-budget and scenario output quality from a real model: NOT VERIFIED.
+- Model: gemini-3.5-flash-lite, confirmed available via the authenticated model-list endpoint. No billing settings were changed. A trial of gemini-3.8-flash timed out; it was not selected for production.
+- Local normal workshop: completed in 24.988 seconds, 4 actual requests, 9,084 provider-reported tokens. The initial plan put setup before 10:00; code and critic identified it, Workhorse revised it, and final checks passed 9/9.
+- Deployed normal workshop: completed in 16.548 seconds, 3 actual requests, 5,095 reported tokens, 9/9 final checks. Two contextual confirmation findings remained; no actionable repair was needed.
+- Local reduced-budget scenario (₹16,000, 80 guests): completed in 20.260 seconds, 5 actual requests including a transient retry, 9,177 reported tokens, 9/9 final checks after repair.
+- Deployed reduced-budget scenario: completed in 18.443 seconds, 5 actual requests, 8,464 reported tokens, 9/9 checks after repair. Calculated expenses plus reserve were ₹15,000 against a ₹16,000 limit.
+- Local more-guests scenario (100 guests): completed in 25.099 seconds, 4 requests, 9,103 reported tokens. Final checks passed 8/9; one event-window defect remained visible after repair.
+- Local tight budget (₹2,000, 150 guests): completed in 14.754 seconds, 4 requests, 9,639 reported tokens. Final checks passed 7/9; a declared-total error and substantial budget overrun remained visibly flagged. Generated prose also overstated affordability. The UI was corrected to lead with deterministic failures instead of the model summary whenever code checks fail; the raw draft summary remains under a Not validated disclosure. This is a limitation, not a successful feasible plan.
+- Early live calls exposed provider schema-complexity rejection and unreliable `const` enforcement. The provider grammar was simplified and constants converted to enums while retaining strict local validation; a regression test covers this translation.
+- Provider errors remain possible. The system rejects invalid results, preserves previous plans and never silently substitutes a sample.
+- Public browser showed Live AI connected. A subsequent live-form automation attempt timed out and the browser debugger detached; final live result rendering was not fully reverified through browser automation. Real deployed API streaming was verified independently. Earlier sample rendering, persistence and mobile checks passed.
 
 ## Submission
 

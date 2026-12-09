@@ -34,9 +34,10 @@ See docs/verification.md for the exact completed checks. Do not claim real-model
 
 ## Final checklist
 
-- [ ] Configure a free-quota model key securely and verify live generation locally and publicly.
-- [ ] Confirm a normal event, tight-budget event and at least one scenario with the real model.
-- [ ] Verify repo, deployment and LinkedIn post are publicly accessible.
+- [x] Configure the supplied key as a server-side secret and verify live generation locally and publicly.
+- [x] Exercise normal, tight-budget, more-guests and reduced-budget briefs with the real model. Preserve and disclose remaining warnings.
+- [x] Verify repository and deployment are publicly accessible.
+- [ ] Verify the LinkedIn post is public after publication.
 - [x] Inspect official social-copy document and LinkedIn banner.
 - [ ] Review any remaining tutorial instructions relevant to submission; only selected setup segments have been inspected.
 - [ ] Publish LinkedIn post with correct mentions and required hashtags.
