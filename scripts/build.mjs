@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import {readFile,mkdir,copyFile} from 'node:fs/promises';
+await mkdir('dist/server',{recursive:true}); await mkdir('dist/.openai',{recursive:true});
+const client=await build({entryPoints:['src/client.ts'],bundle:true,write:false,minify:true,target:'es2022',format:'iife'});
+const css=await readFile('src/style.css','utf8');
+const shell=await readFile('src/index.html','utf8');
+const html=shell.replace('/* APP_STYLE */',()=>css).replace('/* APP_SCRIPT */',()=>client.outputFiles[0].text.replaceAll('</script','<\\/script'));
+await build({entryPoints:['src/worker.ts'],bundle:true,outfile:'dist/server/index.js',format:'esm',platform:'browser',target:'es2022',minify:true,define:{__HTML__:JSON.stringify(html)}});
+await copyFile('.openai/hosting.json','dist/.openai/hosting.json');
+console.log('Built server Worker and embedded client assets.');
